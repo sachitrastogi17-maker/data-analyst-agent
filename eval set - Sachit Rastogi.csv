@@ -1,0 +1,51 @@
+id,category,difficulty,question,gold sql
+1,lookup,easy,What was India's life expectancy in 2007?,SELECT life_exp FROM country_stats WHERE country='India' AND year=2007
+2,lookup,easy,What was the population of Japan in 1952?,SELECT population FROM country_stats WHERE country='Japan' AND year=1952
+3,lookup,easy,Which continent is Brazil in?,SELECT continent FROM countries WHERE country='Brazil'
+4,lookup,easy,What is the ISO alpha-3 code of Germany?,SELECT iso_alpha FROM countries WHERE country='Germany'
+5,lookup,easy,What was Nigeria's GDP per capita in 1982?,SELECT gdp_per_capita FROM country_stats WHERE country='Nigeria' AND year=1982
+6,lookup,easy,Which years does the data cover?,SELECT DISTINCT year FROM country_stats
+7,lookup,easy,List all countries in Oceania.,SELECT country FROM countries WHERE continent='Oceania'
+8,lookup,easy,Which countries had a life expectancy below 40 in 2007?,SELECT country FROM country_stats WHERE year=2007 AND life_exp<40
+9,aggregation,easy,How many countries are in the dataset?,SELECT COUNT(*) FROM countries
+10,aggregation,easy,How many African countries are in the dataset?,SELECT COUNT(*) FROM countries WHERE continent='Africa'
+11,aggregation,easy,What was the average life expectancy across all countries in 2007?,SELECT AVG(life_exp) FROM country_stats WHERE year=2007
+12,aggregation,easy,What was the total population of all countries in the dataset in 2007?,SELECT SUM(population) FROM country_stats WHERE year=2007
+13,aggregation,easy,What is the highest GDP per capita recorded in the whole dataset?,SELECT MAX(gdp_per_capita) FROM country_stats
+14,aggregation,easy,What is the lowest life expectancy recorded in the whole dataset?,SELECT MIN(life_exp) FROM country_stats
+15,aggregation,medium,"How many countries had a GDP per capita above 30,000 in 2007?",SELECT COUNT(*) FROM country_stats WHERE year=2007 AND gdp_per_capita>30000
+16,aggregation,medium,What was the average GDP per capita of European countries in 2007?,SELECT AVG(s.gdp_per_capita) FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Europe' AND s.year=2007
+17,aggregation,medium,How many country-year records have a life expectancy above 80?,SELECT COUNT(*) FROM country_stats WHERE life_exp>80
+18,aggregation,medium,What was the total population of Asia in 1952?,SELECT SUM(s.population) FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Asia' AND s.year=1952
+19,ranking,easy,Which country had the highest life expectancy in 2007?,SELECT country FROM country_stats WHERE year=2007 ORDER BY life_exp DESC LIMIT 1
+20,ranking,easy,Which country had the largest population in 1952?,SELECT country FROM country_stats WHERE year=1952 ORDER BY population DESC LIMIT 1
+21,ranking,easy,List the 5 countries with the highest GDP per capita in 2007.,SELECT country FROM country_stats WHERE year=2007 ORDER BY gdp_per_capita DESC LIMIT 5
+22,ranking,easy,List the 3 countries with the lowest life expectancy in 2007.,SELECT country FROM country_stats WHERE year=2007 ORDER BY life_exp ASC LIMIT 3
+23,ranking,medium,Which African country had the highest GDP per capita in 2007?,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Africa' AND s.year=2007 ORDER BY s.gdp_per_capita DESC LIMIT 1
+24,ranking,medium,Which country in the Americas had the lowest life expectancy in 1952?,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Americas' AND s.year=1952 ORDER BY s.life_exp ASC LIMIT 1
+25,ranking,medium,Which 3 European countries had the smallest population in 2007?,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Europe' AND s.year=2007 ORDER BY s.population ASC LIMIT 3
+26,ranking,medium,"Which country had the highest GDP per capita ever recorded, and in which year?","SELECT country, year FROM country_stats ORDER BY gdp_per_capita DESC LIMIT 1"
+27,ranking,easy,List the 5 most populous countries in 2007.,SELECT country FROM country_stats WHERE year=2007 ORDER BY population DESC LIMIT 5
+28,ranking,medium,Which Asian country had the lowest GDP per capita in 2007?,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Asia' AND s.year=2007 ORDER BY s.gdp_per_capita ASC LIMIT 1
+29,grouping,medium,What was the average life expectancy for each continent in 2007?,"SELECT c.continent, AVG(s.life_exp) FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=2007 GROUP BY c.continent"
+30,grouping,easy,How many countries are there in each continent?,"SELECT continent, COUNT(*) FROM countries GROUP BY continent"
+31,grouping,medium,What was the total population of each continent in 2007?,"SELECT c.continent, SUM(s.population) FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=2007 GROUP BY c.continent"
+32,grouping,medium,Which continent had the highest average GDP per capita in 2007?,SELECT c.continent FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=2007 GROUP BY c.continent ORDER BY AVG(s.gdp_per_capita) DESC LIMIT 1
+33,grouping,medium,Which continent had the lowest average life expectancy in 1952?,SELECT c.continent FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=1952 GROUP BY c.continent ORDER BY AVG(s.life_exp) ASC LIMIT 1
+34,grouping,easy,"For each year, what was the average life expectancy across all countries?","SELECT year, AVG(life_exp) FROM country_stats GROUP BY year"
+35,grouping,hard,"In 2007, how many countries in each continent had a life expectancy above 70?","SELECT c.continent, COUNT(*) FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=2007 AND s.life_exp>70 GROUP BY c.continent"
+36,grouping,medium,What was the highest GDP per capita in each continent in 2007?,"SELECT c.continent, MAX(s.gdp_per_capita) FROM country_stats s JOIN countries c ON s.country=c.country WHERE s.year=2007 GROUP BY c.continent"
+37,multi-step,medium,By how many years did China's life expectancy increase between 1952 and 2007?,SELECT (SELECT life_exp FROM country_stats WHERE country='China' AND year=2007) - (SELECT life_exp FROM country_stats WHERE country='China' AND year=1952)
+38,multi-step,medium,How much did India's population grow from 1952 to 2007 (2007 population minus 1952 population)?,SELECT (SELECT population FROM country_stats WHERE country='India' AND year=2007) - (SELECT population FROM country_stats WHERE country='India' AND year=1952)
+39,multi-step,hard,Which country had the largest increase in life expectancy between 1952 and 2007?,SELECT a.country FROM country_stats a JOIN country_stats b ON a.country=b.country WHERE a.year=1952 AND b.year=2007 ORDER BY b.life_exp - a.life_exp DESC LIMIT 1
+40,multi-step,hard,Which countries had a lower GDP per capita in 2007 than in 1952?,SELECT a.country FROM country_stats a JOIN country_stats b ON a.country=b.country WHERE a.year=1952 AND b.year=2007 AND b.gdp_per_capita < a.gdp_per_capita
+41,multi-step,hard,Which countries had a life expectancy in 2007 above the 2007 average across all countries?,SELECT country FROM country_stats WHERE year=2007 AND life_exp > (SELECT AVG(life_exp) FROM country_stats WHERE year=2007)
+42,multi-step,hard,How many countries had a higher life expectancy in 2007 than in 2002?,SELECT COUNT(*) FROM country_stats a JOIN country_stats b ON a.country=b.country WHERE a.year=2002 AND b.year=2007 AND b.life_exp > a.life_exp
+43,multi-step,hard,What is the ratio of the total population in 2007 to the total population in 1952?,SELECT CAST((SELECT SUM(population) FROM country_stats WHERE year=2007) AS REAL) / (SELECT SUM(population) FROM country_stats WHERE year=1952)
+44,multi-step,hard,Which European country had the smallest increase in life expectancy between 1952 and 2007?,SELECT a.country FROM country_stats a JOIN country_stats b ON a.country=b.country JOIN countries c ON a.country=c.country WHERE c.continent='Europe' AND a.year=1952 AND b.year=2007 ORDER BY b.life_exp - a.life_exp ASC LIMIT 1
+45,join,medium,List all Asian countries with a population above 100 million in 2007.,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Asia' AND s.year=2007 AND s.population>100000000
+46,join,medium,What was the average population of countries in Oceania in 2007?,SELECT AVG(s.population) FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Oceania' AND s.year=2007
+47,join,medium,"List the African countries whose GDP per capita was above 10,000 in 2007.",SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Africa' AND s.year=2007 AND s.gdp_per_capita>10000
+48,join,medium,Which European countries had a life expectancy above 80 in 2007?,SELECT s.country FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Europe' AND s.year=2007 AND s.life_exp>80
+49,join,medium,"How many countries in the Americas had a GDP per capita below 5,000 in 2007?",SELECT COUNT(*) FROM country_stats s JOIN countries c ON s.country=c.country WHERE c.continent='Americas' AND s.year=2007 AND s.gdp_per_capita<5000
+50,join,hard,What are the ISO alpha-3 code and continent of the country with the smallest population in 2007?,"SELECT c.iso_alpha, c.continent FROM countries c JOIN country_stats s ON s.country=c.country WHERE s.year=2007 ORDER BY s.population ASC LIMIT 1"
