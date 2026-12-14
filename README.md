@@ -26,7 +26,9 @@ Model: Qwen2.5-Coder-1.5B-Instruct, T4 GPU.
 |---|---|
 | Single attempt | 15 (30%) |
 | Agent, version 1 | 3 (6%) |
-| Agent, version 2 | to be published after the next benchmark run |
+| **Agent, version 2** | **30 (60%)** |
+
+Version 2 doubles the single-attempt score. None of its 30 correct answers came from recovering after an SQL error: the gain comes from checking every final query by running it and rejecting empty results, so recovering from errors remains the next improvement to make.
 
 **Error analysis of version 1:** on every question the model wrote a final query immediately, using tables that do not exist, and the loop accepted it without running it, so there was never an error to recover from (average 1.0 steps). Version 2 adds the verification step above. Replaying the 50 recorded version 1 replies through version 2, none is accepted without being run (version 1: 50), and 47 have their SQL error returned to the agent for correction.
 
